@@ -142,9 +142,9 @@ const (
 	WorkspaceFilePerm = 0o600
 
 	// ToolInstallDirPerm is the permission mode for the directory managed tool
-	// binaries are installed into. Owner has read/write/execute, group and other
-	// have read/execute, matching the convention for a directory on PATH.
-	ToolInstallDirPerm = 0o755
+	// binaries are installed into. Owner has read/write/execute and group has
+	// read/execute.
+	ToolInstallDirPerm = 0o750
 )
 
 // Workspace name validation constants.
