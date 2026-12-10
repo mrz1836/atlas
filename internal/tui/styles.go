@@ -158,6 +158,9 @@ var (
 	cachedOutputStylesOnce sync.Once
 )
 
+//nolint:gochecknoglobals // The default Lip Gloss writer is shared by all commands.
+var disableColorOnce sync.Once
+
 // GetOutputStyles returns a cached OutputStyles instance for performance.
 // The styles use AdaptiveColor which adapts at render time, so caching is safe.
 func GetOutputStyles() *OutputStyles {
@@ -190,7 +193,9 @@ func NewOutputStyles() *OutputStyles {
 // Call this at the start of commands that output styled text.
 func CheckNoColor() {
 	if !HasColorSupport() {
-		lipgloss.Writer.Profile = colorprofile.Ascii
+		disableColorOnce.Do(func() {
+			lipgloss.Writer.Profile = colorprofile.Ascii
+		})
 	}
 }
 

@@ -28,9 +28,9 @@ const (
 	// maxConcurrent is the maximum number of concurrent file reads.
 	maxConcurrent = 50
 	// filePerm is the permission for discovery files.
-	filePerm = 0o644
+	filePerm = 0o600
 	// dirPerm is the permission for the backlog directory.
-	dirPerm = 0o755
+	dirPerm = 0o750
 	// maxDiscoveryFileSize is the maximum allowed size for a discovery file (1MB).
 	maxDiscoveryFileSize = 1024 * 1024
 	// newFilePrefix is the prefix for new discovery files.
